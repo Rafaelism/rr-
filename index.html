@@ -1,0 +1,91 @@
+#[Six Cartridges.html](https://github.com/user-attachments/files/35728262/Six.Cartridges.html)
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Six Cartridges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Layout: a shelf of six cartridges; the chosen one opens its info sheet below */
+:root{--bg:#e6e9f5;--panel:#fff;--fg:#191a33;--muted:#575a7a;--line:#c5c9e0;--shell:#34365c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13142a;--panel:#1e2040;--fg:#eef0ff;--muted:#a9acd0;--line:#363968;--shell:#474a7c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13142a;--panel:#1e2040;--fg:#eef0ff;--muted:#a9acd0;--line:#363968;--shell:#474a7c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Rubik,system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,.year{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:0}
+p{margin:0}
+.sub{color:var(--muted);margin-top:8px}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:28px;padding-bottom:12px;border-bottom:8px solid var(--shell);align-items:end}
+.cart{background:var(--shell);color:#fff;border:0;border-radius:10px 10px 2px 2px;padding:14px 7px 8px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .15s}
+.cart::before{content:"";height:10px;background:repeating-linear-gradient(90deg,#fff4 0 4px,transparent 4px 9px)}
+.label{background:var(--c);color:#14152b;border-radius:4px;padding:10px 4px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.label b{font-size:.8rem;line-height:1.25}
+.year{font-size:1rem}
+.cart:hover{transform:translateY(-4px)}
+.cart[aria-selected="true"]{transform:translateY(-12px);box-shadow:0 0 0 3px var(--c)}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.sheet{background:var(--panel);border-top:10px solid var(--c);border-radius:4px 4px 14px 14px;padding:24px;margin-top:24px}
+h2{font-size:clamp(1.4rem,5vw,2.2rem);margin:0 0 10px}
+.about{max-width:62ch}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px;margin:20px 0}
+dl div{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}
+dt{color:var(--muted);font-size:.85rem}
+dd{margin:0;font-weight:500}
+h3{font-size:1rem;margin:0 0 4px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.nav button{font:700 .95rem Rubik,sans-serif;background:transparent;color:var(--fg);border:2px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer}
+footer{color:var(--muted);font-size:.85rem;margin-top:20px}
+@media (max-width:640px){.shelf{grid-template-columns:repeat(3,1fr);row-gap:18px}dl{grid-template-columns:1fr}.sheet{padding:18px}}
+@media (prefers-reduced-motion:reduce){.cart{transition:none}}
+</style>
+
+<main>
+  <h1>Six Cartridges</h1>
+  <p class="sub">Six famous games on one shelf. Pick a cartridge to read about it.</p>
+  <div class="shelf" id="shelf" role="tablist" aria-label="Games"></div>
+  <article class="sheet" id="sheet" role="tabpanel" aria-live="polite"></article>
+  <div class="nav"><button id="prev">← Previous game</button><button id="next">Next game →</button></div>
+  <footer>Fan-made information page. Game names belong to their owners. Sales figures are approximate and may have grown.</footer>
+</main>
+
+<script>
+const games=[
+{id:"tetris",n:"Tetris",y:1984,c:"#5fd4e8",about:"Falling shapes made of four squares must be turned and placed to fill complete lines. Full lines disappear, and the game gets faster until the stack reaches the top.",
+f:{"Creator":"Alexey Pajitnov","Made in":"Moscow, Soviet Union","Genre":"Puzzle","First played on":"Elektronika 60 computer"},fun:"The name mixes “tetra” (Greek for four) with “tennis”, Pajitnov's favourite sport."},
+{id:"mario",n:"Super Mario Bros.",y:1985,c:"#ff7a6b",about:"Mario runs and jumps through the Mushroom Kingdom to rescue Princess Peach from Bowser. It set the pattern for side-scrolling platform games.",
+f:{"Developer":"Nintendo","Designers":"Shigeru Miyamoto, Takashi Tezuka","Genre":"Platformer","First released on":"Famicom / NES","Music":"Koji Kondo","Size":"8 worlds, 32 levels"},fun:"The clouds and bushes use the same drawing in different colours, which saved memory."},
+{id:"minecraft",n:"Minecraft",y:2011,c:"#8bd66a",about:"A world made of blocks where you collect materials, craft tools, build anything you like and survive the night. Creative mode gives you unlimited blocks.",
+f:{"Developer":"Mojang","Creator":"Markus “Notch” Persson","Genre":"Sandbox, survival","Full release":"18 November 2011","Platforms":"PC, consoles, mobile","Sales":"Over 300 million copies"},fun:"A public early version appeared in 2009. Microsoft bought Mojang in 2014 for 2.5 billion US dollars."},
+{id:"gta",n:"Grand Theft Auto V",y:2013,c:"#ffb347",about:"An open-world crime story set in Los Santos, a city inspired by Los Angeles. You switch between three main characters: Michael, Franklin and Trevor.",
+f:{"Developer":"Rockstar North","Publisher":"Rockstar Games","Genre":"Action adventure","Release":"17 September 2013","First released on":"PlayStation 3, Xbox 360","Sales":"Over 200 million copies"},fun:"It was released again for two newer console generations. It is made for adult players."},
+{id:"witcher",n:"The Witcher 3: Wild Hunt",y:2015,c:"#c9a6ff",about:"Geralt of Rivia, a monster hunter, searches for Ciri across a large fantasy world at war. Your choices change how stories end.",
+f:{"Developer":"CD Projekt Red","Country":"Poland","Genre":"Role-playing","Release":"19 May 2015","First released on":"PC, PlayStation 4, Xbox One","Expansions":"Hearts of Stone, Blood and Wine"},fun:"The world and characters come from books by Polish writer Andrzej Sapkowski."},
+{id:"zelda",n:"The Legend of Zelda: Breath of the Wild",y:2017,c:"#f5df5c",about:"Link wakes after a 100-year sleep and explores a ruined Hyrule. You can climb, glide and cook, and you may go to the final boss very early.",
+f:{"Developer":"Nintendo","Director":"Hidemaro Fujibayashi","Genre":"Action adventure","Release":"3 March 2017","Platforms":"Nintendo Switch, Wii U","Sales":"Over 30 million copies"},fun:"It won Game of the Year at The Game Awards 2017."}
+];
+const $=id=>document.getElementById(id);
+let cur=0;
+games.forEach((g,i)=>{
+  const b=document.createElement("button");
+  b.className="cart";b.id="cart-"+g.id;b.setAttribute("role","tab");b.setAttribute("aria-controls","sheet");
+  b.style.setProperty("--c",g.c);
+  b.innerHTML=`<span class="label"><b>${g.n.replace("The Legend of Zelda: ","Zelda: ")}</b><span class="year">${g.y}</span></span>`;
+  b.onclick=()=>show(i,true);
+  $("shelf").append(b);
+});
+function show(i,save){
+  cur=(i+games.length)%games.length;const g=games[cur];
+  [...$("shelf").children].forEach((b,j)=>b.setAttribute("aria-selected",j===cur));
+  $("sheet").style.setProperty("--c",g.c);
+  $("sheet").innerHTML=`<h2>${g.n}</h2><p class="about">${g.about}</p><dl>${Object.entries(g.f).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl><h3>Fun fact</h3><p>${g.fun}</p>`;
+  if(save)history.replaceState(null,"","#"+g.id);
+}
+const fromHash=()=>Math.max(0,games.findIndex(g=>"#"+g.id===location.hash));
+$("prev").onclick=()=>show(cur-1,true);
+$("next").onclick=()=>show(cur+1,true);
+$("shelf").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();show(cur+d,true);$("shelf").children[cur].focus()}};
+addEventListener("hashchange",()=>show(fromHash()));
+show(fromHash());
+</script>
+
+</body></html>
